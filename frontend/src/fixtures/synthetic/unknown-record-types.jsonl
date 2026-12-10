@@ -1,0 +1,9 @@
+{"type":"file-history-snapshot","messageId":"m1","snapshot":{"messageId":"m1","trackedFileBackups":{},"timestamp":"2026-12-01T10:00:00.000Z"},"isSnapshotUpdate":false}
+{"type":"queue-operation","operation":"enqueue","timestamp":"2026-12-01T10:00:00.000Z","sessionId":"00000000-0000-4000-8000-000000000002","content":"다음 작업"}
+{"parentUuid":null,"isSidechain":false,"userType":"external","cwd":"/home/dev/sample-app","sessionId":"00000000-0000-4000-8000-000000000002","version":"2.1.30","gitBranch":"main","entrypoint":"cli","timestamp":"2026-12-01T10:00:00.000Z","type":"user","uuid":"u-4401944944","message":{"role":"user","content":"안녕"}}
+{"parentUuid":null,"isSidechain":false,"userType":"external","cwd":"/home/dev/sample-app","sessionId":"00000000-0000-4000-8000-000000000002","version":"2.1.30","gitBranch":"main","entrypoint":"cli","timestamp":"2026-12-01T10:00:00.000Z","type":"assistant","uuid":"a-msg_C-text","requestId":"req_msg_C","message":{"id":"msg_C","type":"message","role":"assistant","model":"claude-sonnet-4-5","content":[{"type":"text","text":"안녕하세요"}],"stop_reason":null,"usage":{"input_tokens":3,"cache_creation_input_tokens":9000,"cache_read_input_tokens":0,"output_tokens":12,"service_tier":"standard","cache_creation":{"ephemeral_5m_input_tokens":9000,"ephemeral_1h_input_tokens":0}}}}
+{"parentUuid":null,"isSidechain":false,"userType":"external","cwd":"/home/dev/sample-app","sessionId":"00000000-0000-4000-8000-000000000002","version":"2.1.30","gitBranch":"main","entrypoint":"cli","timestamp":"2026-12-01T10:00:00.000Z","type":"system","subtype":"turn_duration","durationMs":1234,"uuid":"sys-1"}
+{"type":"summary","summary":"세션 요약","leafUuid":"a-msg_C-text"}
+{"type":"attachment","attachment":{"type":"todo_reminder"}}
+{"type":"future-record-type","payload":{"x":1}}
+[1,2,3]

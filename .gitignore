@@ -1,0 +1,32 @@
+# OS & Editor
+.DS_Store
+.vscode/
+.idea/
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Python / Backend
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.db
+*.sqlite
+*.sqlite3
+
+# Node / Frontend
+node_modules/
+dist/
+build/
+.vite/
+coverage/
+
+# Local raw session logs (never commit!)
+*.jsonl
+fixtures/raw/
+# 합성 fixture만 예외로 커밋한다(CLAUDE.md 개인정보 규칙 4).
+!frontend/src/fixtures/synthetic/*.jsonl
