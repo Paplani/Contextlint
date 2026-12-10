@@ -91,16 +91,19 @@ const COMMAND_HEADS: ReadonlySet<string> = new Set([
   'npm', 'npx', 'pnpm', 'yarn', 'node', 'python', 'pytest', 'uv', 'pip', 'go', 'cargo', 'make', 'git', 'docker',
 ]);
 const SUBCOMMAND_RE = /^[a-z0-9:_-]{1,20}$/;
+const LEADING_CD_RE = /^\s*cd\s+(?:"[^"]*"|'[^']*'|\S+)\s*(?:&&|;)\s*/;
 const FIRST_TWO_TOKENS_RE = /^\s*(\S+)(?:\s+(\S+))?/;
 const COMMAND_SCAN_LIMIT = 256;
 
 /**
  * 첫 단어(허용 목록)와 하위 명령만 남긴다. 전체 명령은 남기지 않는다.
+ * `cd <dir> && ...` 형태는 앞의 cd 절을 벗겨내고 실제 실행 명령을 요약한다.
  * 첫 단어가 허용 목록 밖(other)이면 하위 명령도 남기지 않는다.
  */
 export function summarizeCommand(value: unknown): CommandSummary | null {
   if (typeof value !== 'string') return null;
-  const match = FIRST_TWO_TOKENS_RE.exec(value.slice(0, COMMAND_SCAN_LIMIT));
+  const snippet = value.slice(0, COMMAND_SCAN_LIMIT).replace(LEADING_CD_RE, '');
+  const match = FIRST_TWO_TOKENS_RE.exec(snippet);
   const first = match?.[1];
   if (first === undefined || !COMMAND_HEADS.has(first)) return { head: 'other', sub: null };
   const second = match?.[2];

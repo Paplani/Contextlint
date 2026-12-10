@@ -14,6 +14,10 @@ import {
 describe('summarizeCommand (4.0 명령 요약)', () => {
   it.each([
     ['npm test -- --run', { head: 'npm', sub: 'test' }],
+    ['cd frontend && npm test', { head: 'npm', sub: 'test' }],
+    ['cd /Users/alice/secret-repo && uv run pytest', { head: 'uv', sub: 'run' }],
+    ['cd "my dir"; pytest tests/test_health.py', { head: 'pytest', sub: null }],
+    ['cd /Users/alice/secret-repo', { head: 'other', sub: null }],
     ['  cargo   build --release', { head: 'cargo', sub: 'build' }],
     ['git commit -m "fix: 비밀 메시지"', { head: 'git', sub: 'commit' }],
     ['uv run pytest -q', { head: 'uv', sub: 'run' }],
