@@ -30,3 +30,6 @@ coverage/
 fixtures/raw/
 # 합성 fixture만 예외로 커밋한다(CLAUDE.md 개인정보 규칙 4).
 !frontend/src/fixtures/synthetic/*.jsonl
+
+# 개인 작업 문서(계획, 검토 원문). 저장소에 올리지 않는다.
+docs/private/
